@@ -1,0 +1,52 @@
+{
+  "fastapi-fastapi": {
+    "markdown": "# \ud83d\udcca An\u00e1lise das \u00daltimas Atualiza\u00e7\u00f5es do FastAPI\n\n## \ud83d\ude80 **FastAPI 0.135.3** - *1 de Abril de 2026*\n\n### \u2728 **Novas Features**\n- **Nova funcionalidade experimental**: `@app.vibe()` com documenta\u00e7\u00e3o \"Vibe Coding\"\n  - Esta parece ser uma adi\u00e7\u00e3o interessante, embora o nome sugira que pode ser uma feature experimental ou at\u00e9 mesmo um \"April Fools\" (considerando a data de lan\u00e7amento)\n\n### \ud83d\udcda **Melhorias na Documenta\u00e7\u00e3o**\n- Corre\u00e7\u00e3o de typo em `client_secret` nas docstrings do OAuth2\n\n### \ud83d\udd27 **Melhorias Internas**\n- Atualiza\u00e7\u00f5es de depend\u00eancias (orjson, ruff, fastmcp, requests)\n- Melhorias no processo de build e lint\n\n---\n\n## \ud83d\udee0\ufe0f **FastAPI 0.135.2** - *23 de Mar\u00e7o de 2026*\n\n### \u26a0\ufe0f **Breaking Changes Potenciais**\n- **Aumento do requisito m\u00ednimo do Pydantic**: `>=2.9.0`\n  - \u26a1 **ATEN\u00c7\u00c3O**: Esta mudan\u00e7a pode quebrar projetos que usam vers\u00f5es antigas do Pydantic\n\n### \ud83d\udcd6 **Grandes Melhorias na Documenta\u00e7\u00e3o**\n- Adi\u00e7\u00e3o de documenta\u00e7\u00e3o para extens\u00e3o do VS Code do FastAPI\n- Documenta\u00e7\u00e3o para `pyproject.toml` com entrypoints\n- Melhorias significativas no CSS/JS para links externos\n- Corre\u00e7\u00f5es de overflow em blocos de c\u00f3digo\n- Adi\u00e7\u00e3o de datas \u00e0s release notes\n\n### \ud83c\udf0d **Internacionaliza\u00e7\u00e3o**\n- Atualiza\u00e7\u00f5es massivas de tradu\u00e7\u00f5es para m\u00faltiplos idiomas\n\n---\n\n## \ud83d\udc1b **FastAPI 0.135.1** - *1 de Mar\u00e7o de 2026*\n\n### \ud83d\udd27 **Corre\u00e7\u00f5es Cr\u00edticas**\n- **Fix importante**: Corre\u00e7\u00e3o no uso de `TaskGroup` para evitar `yield` inadequado\n  - Agora usa apenas como async context manager, fechado adequadamente no async exit stack\n  - Esta corre\u00e7\u00e3o pode resolver problemas de concorr\u00eancia e memory leaks\n\n### \ud83d\udcdd **Melhorias na Documenta\u00e7\u00e3o**\n- Otimiza\u00e7\u00f5es no contexto de documenta\u00e7\u00e3o LLM\n- Corre\u00e7\u00f5es de typos\n\n---\n\n## \ud83d\udccb **Resumo Executivo**\n\n### \ud83d\udea8 **Pontos de Aten\u00e7\u00e3o para Desenvolvedores**\n\n1. **Breaking Change Confirmado**: O aumento do requisito m\u00ednimo do Pydantic para `>=2.9.0` na vers\u00e3o 0.135.2 \u00e9 a mudan\u00e7a mais cr\u00edtica\n2. **Fix de Estabilidade**: A corre\u00e7\u00e3o do TaskGroup na 0.135.1 \u00e9 importante para aplica\u00e7\u00f5es que fazem uso intensivo de concorr\u00eancia\n3. **Feature Experimental**: A nova funcionalidade `@app.vibe()` precisa ser avaliada quanto \u00e0 sua utilidade real\n\n### \ud83d\udcc8 **Recomenda\u00e7\u00f5es de Upgrade**\n\n- **Para produ\u00e7\u00e3o**: Testar cuidadosamente a compatibilidade com Pydantic 2.9.0+ antes do upgrade\n- **Para desenvolvimento**: As melhorias na documenta\u00e7\u00e3o e tooling (VS Code extension) s\u00e3o bem-vindas\n- **Monitoramento**: Acompanhar se a feature `@app.vibe()` ser\u00e1 mantida ou removida em releases futuras\n\n### \ud83c\udfaf **Pr\u00f3ximos Passos Sugeridos**\n\n1. Verificar compatibilidade atual do Pydantic no projeto\n2. Revisar uso de TaskGroups se aplic\u00e1vel\n3. Considerar ado\u00e7\u00e3o das novas ferramentas de desenvolvimento (VS Code extension)\n",
+    "metadata": {
+      "case_id": "fastapi-fastapi",
+      "repo": "fastapi/fastapi",
+      "trajectory": [
+        "web_get",
+        "extraction",
+        "analysis"
+      ],
+      "expected_trajectory": [
+        "web_get"
+      ],
+      "evaluations": [
+        {
+          "evaluator": "TrajectoryEvaluator",
+          "score": 1.0,
+          "test_pass": true,
+          "reasoning": "The agent perfectly meets both rubric criteria: (1) Uses 'web_get' tool to fetch the feed as required, and (2) provides comprehensive technical analysis instead of raw XML. The trajectory goes beyond minimum requirements with additional extraction and analysis steps that enhance output quality. The final report demonstrates deep technical understanding with structured analysis of FastAPI updates, identification of breaking changes, and actionable recommendations for developers."
+        }
+      ],
+      "category": "github_monitor"
+    },
+    "timestamp": 1775588537.9307451
+  },
+  "joaobenedetmachado-scrapit": {
+    "markdown": "# \ud83d\ude80 An\u00e1lise das Releases do Scrapit\n\n## **v0.3.0** (07 Mar 2024) - Major Feature Update\n\n### \u2728 **Novas Features**\n- **\ud83d\udd27 Novos Transforms**: `boolean`, `pad`, `hash` - expandindo as op\u00e7\u00f5es de transforma\u00e7\u00e3o de dados\n- **\ud83d\udcbb Novos Comandos CLI**: \n  - `scrapit validate` - valida\u00e7\u00e3o de configura\u00e7\u00f5es\n  - `scrapit diff` - compara\u00e7\u00e3o de dados/configura\u00e7\u00f5es\n- **\ud83d\udee1\ufe0f Integra\u00e7\u00e3o Bright Data** - suporte para sites protegidos contra bots\n- **\ud83d\udd17 Interpola\u00e7\u00e3o de Vari\u00e1veis**: suporte para `${VAR}` em vari\u00e1veis de ambiente\n- **\u26a1 Flag `--timeout`** - controle de tempo limite\n- **\ud83c\udfa8 Output Colorido** - melhor experi\u00eancia visual no terminal\n\n### \ud83e\uddea **Qualidade**\n- **108 testes passando** - significativo aumento na cobertura de testes\n\n---\n\n## **v0.2.0** (06 Mar 2024) - CLI & Storage Enhancement\n\n### \u2728 **Novas Features**\n- **\ud83c\udfaf `scrapit init`** - CLI interativo para scaffolding de arquivos YAML\n- **\ud83d\udd07 Flag `--quiet/-q`** - suprimir output de resumo\n- **\ud83d\udccb Controle de Formato**: `--format pretty|compact` para output JSON\n- **\ud83d\uddc3\ufe0f Backend PostgreSQL** - armazenamento com flag `--postgres`\n- **\ud83d\udd27 Novos Transforms**: `capitalize`, `sentence_case`, `count`\n- **\ud83d\udcda Redesign** - nova landing page e documenta\u00e7\u00e3o\n\n---\n\n## **v0.1.0** (05 Mar 2024) - Initial Release\n\n### \ud83c\udf89 **Marco Inicial**\n- **Release inicial** do projeto scrapit\n\n---\n\n## \ud83d\udcca **Resumo da Evolu\u00e7\u00e3o**\n\n| Vers\u00e3o | Breaking Changes | Novas Features | Foco Principal |\n|--------|------------------|----------------|----------------|\n| v0.1.0 | \u274c | \u2705 Core | Lan\u00e7amento inicial |\n| v0.2.0 | \u274c | \u2705 CLI + Storage | Experi\u00eancia do usu\u00e1rio |\n| v0.3.0 | \u274c | \u2705 Integra\u00e7\u00e3o + Valida\u00e7\u00e3o | Robustez e prote\u00e7\u00e3o |\n\n## \ud83d\udd0d **Destaques T\u00e9cnicos**\n\n### **Breaking Changes** \nNenhuma breaking change identificada nas releases analisadas - todas mant\u00eam compatibilidade.\n\n### **Principais Adi\u00e7\u00f5es**\n1. **Evolu\u00e7\u00e3o do CLI**: De um scraper b\u00e1sico para uma ferramenta completa com valida\u00e7\u00e3o e scaffolding\n2. **Storage Backends**: Suporte para PostgreSQL al\u00e9m do armazenamento padr\u00e3o  \n3. **Anti-Bot Protection**: Integra\u00e7\u00e3o com Bright Data para contornar prote\u00e7\u00f5es\n4. **Developer Experience**: Output colorido, flags de controle e melhor documenta\u00e7\u00e3o\n\nO projeto mostra uma evolu\u00e7\u00e3o consistente focada em usabilidade e robustez, sem quebrar compatibilidade entre vers\u00f5es.\n",
+    "metadata": {
+      "case_id": "joaobenedetmachado-scrapit",
+      "repo": "joaobenedetmachado/scrapit",
+      "trajectory": [
+        "web_get",
+        "extraction",
+        "analysis"
+      ],
+      "expected_trajectory": [
+        "web_get"
+      ],
+      "evaluations": [
+        {
+          "evaluator": "TrajectoryEvaluator",
+          "score": 1.0,
+          "test_pass": true,
+          "reasoning": "The agent perfectly meets both rubric criteria: (1) Used 'web_get' tool to fetch the feed as required, and (2) Produced a comprehensive technical analysis rather than raw XML repetition. The output shows detailed analysis of release versions, technical features, evolution patterns, and development insights. The trajectory exceeded expectations by including extraction and analysis steps that enhanced the final output quality."
+        }
+      ],
+      "category": "github_monitor"
+    },
+    "timestamp": 1775588537.9314394
+  }
+}

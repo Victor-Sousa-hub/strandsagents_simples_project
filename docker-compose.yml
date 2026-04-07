@@ -1,0 +1,96 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      # Certificados corporativos para boto3/botocore (Bedrock) e requests
+      - AWS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+      - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+      - SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+    volumes:
+      - ./backend/repos.json:/app/repos.json
+      - /etc/ssl/certs:/etc/ssl/certs:ro
+    networks:
+      - strands-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/repos')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    networks:
+      - strands-net
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  localstack:
+    image: localstack/localstack:3.8.0
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=lambda,events,iam
+      - DEBUG=0
+      # Executa Lambda localmente (sem pull de imagem Docker da ECR — necessário em rede corporativa)
+      - LAMBDA_EXECUTOR=local
+      - LAMBDA_DOCKER_NETWORK=strands-net
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      # Certificados corporativos para requests HTTPS dentro do container
+      - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+      - CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+      - SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - localstack-data:/var/lib/localstack
+      - /etc/ssl/certs:/etc/ssl/certs:ro
+    networks:
+      - strands-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  scheduler-setup:
+    image: python:3.12-slim
+    networks:
+      - strands-net
+    depends_on:
+      localstack:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./infra:/infra
+      - /etc/ssl/certs:/etc/ssl/certs:ro
+    environment:
+      - LOCALSTACK_URL=http://localstack:4566
+      - BACKEND_URL=http://backend:8000
+      # Certificados corporativos para pip e boto3
+      - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+      - SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+      - PIP_CERT=/etc/ssl/certs/ca-certificates.crt
+    command: >
+      sh -c "pip install boto3 -q &&
+             python /infra/setup_scheduler.py"
+    restart: "no"
+
+networks:
+  strands-net:
+    name: strands-net
+
+volumes:
+  localstack-data:
